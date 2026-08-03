@@ -5,12 +5,16 @@ self-contained interactive report — occupancy, ADR, RevPAR, cost breakdown and
 owner P&L — for a single short-term rental apartment listed on Airbnb and
 Booking.com.
 
-The bookkeeping is a spreadsheet per month, kept by a Spanish *gestor*. The
-interesting part of this project isn't the charts; it's that the source data is
-a human-maintained ledger, so most of the work is deciding what a row **means**
-and proving the interpretation is right. See
+The bookkeeping is a spreadsheet per month, kept by a Spanish *gestor*. Two
+things make that worth a pipeline rather than a pivot table. The first is what
+the numbers turn out to say: cleaning is a pass-through that runs at a loss
+(€50 collected, €60.50 paid out), and once commission, IVA and the quarterly
+filing fee come off, the gap between gross platform revenue and what the owner
+keeps is large enough to be worth watching month to month. The second is that a
+human-maintained ledger has to be *interpreted* before it can be measured — see
 [How the data is interpreted](#how-the-data-is-interpreted) and
-[Validation](#validation).
+[Validation](#validation) — because a plausible-looking reading of a row can
+move a headline metric without ever looking wrong.
 
 > **Note on data.** The real books contain guest names and revenue and are not
 > in this repo. `sample_data/` holds synthetic look-alike books — same schema,
@@ -118,8 +122,7 @@ renders as an appendix:
 - each month's commissions cross-checked against the gestor's own invoice total
 
 A malformed file or row produces a warning and is skipped; the pipeline never
-crashes on bad input. This caught a genuine double-booking bug in the sample
-data generator during development, which is roughly the point.
+crashes on bad input.
 
 ## Future work
 
