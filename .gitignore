@@ -1,0 +1,19 @@
+# Generated output — rebuilt by `python run.py`
+data/
+report.html
+
+# Never commit the real books: they contain guest names and revenue.
+# Anchored to the repo root, so sample_data/Archived Files/ (synthetic) is
+# still tracked — an unanchored pattern would match it at any depth.
+/Archived Files/
+/credentials/
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+
+# Excel lock files
+~$*
+
+.DS_Store
